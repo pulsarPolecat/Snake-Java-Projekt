@@ -1,6 +1,5 @@
 public class Playingfield {
 
-    private boolean firstDraw = true; 
     private int size; 
 
     public Playingfield(int size) {
@@ -10,12 +9,9 @@ public class Playingfield {
     public void draw(Snake snake, Food food) {
        StringBuilder sb = new StringBuilder(); // ganzes Feld sammeln, dann einmal ausgeben
 
-        if (firstDraw) {
-            sb.append("\033[2J"); // Bildschirm einmal komplett leeren
-            firstDraw = false;
-        }
-        sb.append("\033[H"); // Cursor nach oben links, altes Feld wird überschrieben
-
+                // Cursor nach oben, Bildschirm und Scroll-Verlauf leeren.
+        // Alles in einer Ausgabe, deshalb flackert es kaum.
+        sb.append("\033[H\033[2J\033[3J");
 
         for (int y = 0; y < size; y++) {
             for (int x = 0; x < size; x++) {
