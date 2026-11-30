@@ -9,10 +9,12 @@ public class Main {
         Snake snake = new Snake();
         Food food = createFood(snake);
         Scanner scanner = new Scanner(System.in);
+        int score = 0; // Punktestand, +1 pro gefressenem Futter
 
         // Game-Loop
         while (true) {
             field.draw(snake, food);
+            System.out.println("Punkte: " + score);
             System.out.print("Direction (w/a/s/d) or 'q' to quit: ");
             String input = scanner.nextLine();
 
@@ -49,6 +51,7 @@ public class Main {
                 field.draw(snake, food); // Noch einmal zeichnen, damit man den Crash sieht
                 System.out.println("\nCRASH! Du hast dich selbst gebissen.");
                 System.out.println("GAME OVER");
+                System.out.println("Deine Punkte: " + score);
                 scanner.close();
                 return;
             }
@@ -56,6 +59,7 @@ public class Main {
             // Kopf auf Futter: wachsen und neues Futter erzeugen
             if (snake.contains(food.getX(), food.getY())) {
                 snake.grow();
+                score++; // ein Punkt pro Futter
                 food = createFood(snake);
             }
         }
