@@ -17,9 +17,9 @@ public class Main {
             String input = scanner.nextLine();
 
             switch (input) {
-                case "q": 
-                    System.out.println("Game Over."); 
-                    scanner.close(); 
+                case "q":
+                    System.out.println("Game Over.");
+                    scanner.close();
                     return;
                 case "w": snake.setDirection("up"); break;
                 case "s": snake.setDirection("down"); break;
@@ -30,10 +30,10 @@ public class Main {
             // Schlange bewegen
             snake.move();
 
-            // --- HIER KOMMT DIE WAND-KOLLISION REIN ---
             // Kopf der Schlange holen (Index 0)
-            int[] head = snake.getBody().get(0);
-            
+            int[] head = snake.getHead();
+
+            // --- WANDKOLLISION ---
             // Prüfen, ob der Kopf die Wand berührt (0 oder SIZE-1, also 19)
             if (head[0] <= 0 || head[0] >= SIZE - 1 || head[1] <= 0 || head[1] >= SIZE - 1) {
                 field.draw(snake, food); // Noch einmal zeichnen, damit man den Crash sieht
@@ -43,12 +43,22 @@ public class Main {
                 return; // Beendet das Programm sofort
             }
 
+            // --- SELBSTKOLLISION ---
+            // Prüfen, ob der Kopf auf dem eigenen Körper steht
+            if (snake.hitsItself()) {
+                field.draw(snake, food); // Noch einmal zeichnen, damit man den Crash sieht
+                System.out.println("\nCRASH! Du hast dich selbst gebissen.");
+                System.out.println("GAME OVER");
+                scanner.close();
+                return;
+            }
+
             // Kopf auf Futter: wachsen und neues Futter erzeugen
             if (snake.contains(food.getX(), food.getY())) {
                 snake.grow();
                 food = createFood(snake);
             }
-        }   
+        }
     }
 
     // Neues Futter so lange würfeln, bis es nicht auf der Schlange liegt

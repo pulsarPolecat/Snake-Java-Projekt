@@ -14,12 +14,31 @@ public class Snake {
 
     public ArrayList<int[]> getBody() { return body; }
     public int[] getHead() { return body.get(0); }
-    public void setDirection(String d) { direction = d; }
     public void grow() { shouldGrow = true; }
+
+    // Richtung ändern, aber nicht direkt umdrehen (sonst beißt sich die Schlange sofort)
+    public void setDirection(String d) {
+        if (direction.equals("up") && d.equals("down")) return;
+        if (direction.equals("down") && d.equals("up")) return;
+        if (direction.equals("left") && d.equals("right")) return;
+        if (direction.equals("right") && d.equals("left")) return;
+        direction = d;
+    }
 
     // Prüft, ob die Schlange auf Feld (x, y) liegt
     public boolean contains(int x, int y) {
         for (int[] p : body) if (p[0] == x && p[1] == y) return true;
+        return false;
+    }
+
+    // Prüft, ob der Kopf auf einem Teil des eigenen Körpers steht
+    // Start bei Index 1, weil Index 0 der Kopf selbst ist
+    public boolean hitsItself() {
+        int[] head = getHead();
+        for (int i = 1; i < body.size(); i++) {
+            int[] part = body.get(i);
+            if (part[0] == head[0] && part[1] == head[1]) return true;
+        }
         return false;
     }
 
