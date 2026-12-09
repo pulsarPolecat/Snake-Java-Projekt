@@ -14,20 +14,34 @@ public class Playingfield extends JPanel {
 
     public Playingfield(int size) {
         this.size = size;
-        this.snake = new Snake();
-        this.food = createFood();
         
         // Panel-Einstellungen
         this.setPreferredSize(new Dimension(size * tileSize, size * tileSize));
         this.setBackground(Color.BLACK);
         this.setFocusable(true); // Wichtig, um Tastatur-Eingaben zu empfangen
 
+        // Spiel starten / initialisieren
+        resetGame();
+
         // Tastatur-Listener
         this.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (gameOver) return; // Wenn Game Over, keine Steuerung mehr
+                // Q zum Beenden (funktioniert immer)
+                if (e.getKeyCode() == KeyEvent.VK_Q) {
+                    System.exit(0);
+                }
+                
+                // R zum Neustarten (funktioniert immer)
+                if (e.getKeyCode() == KeyEvent.VK_R) {
+                    resetGame();
+                    return;
+                }
 
+                // Wenn Game Over, keine Steuerung der Schlange mehr
+                if (gameOver) return; 
+
+                // W A S D Steuerung
                 switch (e.getKeyCode()) {
                     case KeyEvent.VK_W: snake.setDirection("up"); break;
                     case KeyEvent.VK_S: snake.setDirection("down"); break;
@@ -38,9 +52,17 @@ public class Playingfield extends JPanel {
         });
     }
 
+    // Setzt das Spiel komplett auf Anfang zurück
+    public void resetGame() {
+        this.snake = new Snake();
+        this.food = createFood();
+        this.score = 0;
+        this.gameOver = false;
+    }
+
     // Diese Methode wird vom Timer in der Main aufgerufen
     public void updateGame() {
-        if (gameOver) return;
+        if (gameOver) return; // Wenn Game Over, passiert nichts mehr im Update
 
         snake.move();
         int[] head = snake.getHead();
@@ -92,18 +114,29 @@ public class Playingfield extends JPanel {
             }
         }
 
-        // Punktestand anzeigen
+        // Punktestand anzeigen (oben links)
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 14));
         g.drawString("Punkte: " + score, 10, 20);
+
+        // Steuerungshinweis anzeigen (oben rechts)
+        g.setColor(Color.LIGHT_GRAY);
+        g.setFont(new Font("Arial", Font.PLAIN, 12));
+        g.drawString("[Q] Quit | [R] Restart", getWidth() - 150, 20);
 
         // Game Over Anzeige
         if (gameOver) {
             g.setColor(new Color(0, 0, 0, 150)); // Halbtransparentes Schwarz
             g.fillRect(0, 0, getWidth(), getHeight());
+            
             g.setColor(Color.RED);
             g.setFont(new Font("Arial", Font.BOLD, 40));
-            g.drawString("GAME OVER", size * tileSize / 2 - 130, size * tileSize / 2);
+            g.drawString("GAME OVER", getWidth() / 2 - 130, getHeight() / 2);
+            
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 20));
+            g.drawString("Deine Punkte: " + score, getWidth() / 2 - 75, getHeight() / 2 + 40);
+            g.drawString("Drücke 'R' für einen Neustart", getWidth() / 2 - 140, getHeight() / 2 + 80);
         }
     }
 

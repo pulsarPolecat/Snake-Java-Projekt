@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         // 1. Das Fenster (JFrame) erstellen
         JFrame window = new JFrame("Snake Game");
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Beendet das Programm beim Schließen
         window.setResizable(false);
 
         // 2. Spielfeld (JPanel) erstellen und ins Fenster packen
@@ -22,7 +22,7 @@ public class Main {
         field.requestFocusInWindow();
 
         // 5. Der Timer: Lässt das Spiel alle 150 Millisekunden einen Schritt machen
-        Timer timer = new Timer(150, e -> {
+        Timer timer = new Timer(300, e -> {
             field.updateGame(); // Logik (Bewegung, Kollision, Futter) aufrufen
             field.repaint();    // Bildschirm neu zeichnen
         });
